@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя книжная полка с Vuex</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <nav class="navbar">
+            <div class="nav-container">
+                <router-link to="/" class="nav-brand">
+                    <i class="fas fa-book"></i> Моя книжная полка
+                </router-link>
+                
+                <div class="nav-user">
+                    <i class="fas fa-user-circle"></i>
+                    <span v-if="user">{{ user.name }}</span>
+                    <span v-else>Гость</span>
+                </div>
+                
+                <div class="nav-menu">
+                    <router-link to="/" class="nav-link" active-class="active" exact>
+                        <i class="fas fa-home"></i> Главная
+                    </router-link>
+                    <router-link to="/catalog" class="nav-link" active-class="active">
+                        <i class="fas fa-th-list"></i> Каталог
+                    </router-link>
+                    <router-link to="/reading/1" class="nav-link" active-class="active">
+                        <i class="fas fa-book-reader"></i> Читать
+                    </router-link>
+                    <router-link to="/manage" class="nav-link" active-class="active">
+                        <i class="fas fa-cog"></i> Управление
+                    </router-link>
+                    <router-link to="/user" class="nav-link" active-class="active">
+                        <i class="fas fa-user"></i> Профиль
+                    </router-link>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <router-view></router-view>
+        </main>
+
+        <footer class="footer">
+            <p>Моя книжная полка</p>
+            <p>Всего книг: {{ totalBooks }}, Прочитано: {{ readBooksCount }}</p>
+        </footer>
+    </div>
+
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/vue-router@4"></script>
+    <script src="https://unpkg.com/vuex@4"></script>
+    
+    <script src="app.js"></script>
+</body>
+</html>
